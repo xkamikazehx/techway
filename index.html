@@ -156,8 +156,7 @@ footer .logo{margin:0}
   <h2>Canales</h2>
   <p class="lead">Dónde encontrarme. Elige plataforma.</p>
   <div class="grid3" id="chs"></div>
-  <p class="sample">Los nombres de usuario son de ejemplo: pon los tuyos en cada enlace.</p>
-</div></section>
+  </div></section>
 
 <section class="band" id="noticias"><div class="wrap">
   <h2>Noticias</h2>
@@ -233,10 +232,10 @@ $('bars').innerHTML=[['Gaming',9,'#ff3b4e'],['Hardware',7,'#ffd23f'],['IA',8,'#5
 
 /* canales */
 const chs=[
- ['YouTube','@techway','Vídeos de gadgets, montajes de PC y gameplays.','#ff3b4e','https://www.youtube.com/',['.rrrrrr.','rrrrrrrr','rrrwrrrr','rrrwwrrr','rrrwwwrr','rrrwwrrr','rrrwrrrr','.rrrrrr.']],
- ['TikTok','@techway','Trucos rápidos y novedades en un minuto.','#3be8ff','https://www.tiktok.com/',['....cc..','....ccr.','....c.rr','....c...','.ccc....','c..c....','c..c....','.cc.....']],
- ['Instagram','@techway','Fotos de mi setup y lo que estoy probando.','#ffd23f','https://www.instagram.com/',['.yyyyyy.','y......y','y..yy.yy','y.y..y.y','y.y..y.y','y..yy..y','y......y','.yyyyyy.']],
- ['GitHub','techway','Mis proyectos y el código de esta web.','#f4f0ff','https://github.com/',['..wwww..','.wwwwww.','ww.ww.ww','wwwwwwww','wwwwwwww','.wwwwww.','..w..w..','.ww..ww.']]
+ ['YouTube','@Byte.curiosos','Vídeos de gadgets, montajes de PC y gameplays.','#ff3b4e','https://www.youtube.com/@Byte.curiosos',['.rrrrrr.','rrrrrrrr','rrrwrrrr','rrrwwrrr','rrrwwwrr','rrrwwrrr','rrrwrrrr','.rrrrrr.']],
+ ['TikTok','@byte.curiosos','Trucos rápidos y novedades en un minuto.','#3be8ff','https://www.tiktok.com/@byte.curiosos',['....cc..','....ccr.','....c.rr','....c...','.ccc....','c..c....','c..c....','.cc.....']],
+ ['Instagram','@elsabio.ia','Fotos de mi setup y lo que estoy probando.','#ffd23f','https://www.instagram.com/elsabio.ia/',['.yyyyyy.','y......y','y..yy.yy','y.y..y.y','y.y..y.y','y..yy..y','y......y','.yyyyyy.']],
+ ['GitHub','xkamikazehx','Mis proyectos y el código de esta web.','#f4f0ff','https://github.com/xkamikazehx',['..wwww..','.wwwwww.','ww.ww.ww','wwwwwwww','wwwwwwww','.wwwwww.','..w..w..','.ww..ww.']]
 ];
 $('chs').innerHTML=chs.map(c=>`<a class="ch" style="--c:${c[3]}" href="${c[4]}" target="_blank" rel="noopener">${icon(c[5])}<h3>${c[0]}</h3><small>${c[1]}</small><p>${c[2]}</p></a>`).join('');
 
