@@ -79,25 +79,15 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:10
 .meta b{color:var(--c);font-weight:700}
 .nw p{margin:0;font-size:15px;color:var(--dim)}
 .empty{color:var(--dim)}
-/* ai */
+/* layout */
 .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
-.term{background:#05030c;border:6px solid var(--panel);box-shadow:10px 10px 0 #0007;display:flex;flex-direction:column;height:460px}
-.term header{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--panel);font-family:var(--px);font-size:10px;line-height:1.6}
-.term header span:last-child{color:var(--grn)}
-.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.m{max-width:88%;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
-.m.u{align-self:flex-end;background:var(--cyan);color:#05030c}
-.m.a{align-self:flex-start;background:var(--bg2);color:var(--ink);border-left:4px solid var(--grn)}
-.ask{display:flex;gap:10px;padding:12px;border-top:3px solid var(--panel)}
 input,select{font:16px "Chakra Petch",sans-serif;min-height:48px;padding:10px 14px;border:3px solid #4b3a95;background:#0b0716;color:var(--ink);width:100%}
-.ask input{flex:1}
-.ask .btn{flex:none}
 /* user */
 .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;background:var(--bg);border:6px solid var(--acc);padding:24px;box-shadow:10px 10px 0 #0007}
 .badge{width:112px;height:112px;display:grid;place-items:center;background:var(--acc);color:#1a1033;font-family:var(--px);font-size:34px;box-shadow:inset -6px -6px 0 #0004}
 .card h3{font-size:clamp(14px,2vw,20px);color:var(--acc);margin-bottom:6px}
 .lv{font-family:var(--px);font-size:11px;color:var(--cyan)}
-.kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .kpi{background:var(--bg2);padding:12px}
 .kpi b{display:block;font-family:var(--px);font-size:clamp(13px,1.8vw,18px);color:var(--ink);white-space:nowrap}
 .kpi span{font-size:14px;color:var(--dim)}
@@ -133,7 +123,7 @@ footer{background:#0b0716;padding:32px max(5vw,16px);color:var(--dim);font-size:
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
 footer .logo{margin:0}
 @media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.hero,.ai,.two{grid-template-columns:minmax(0,1fr)!important}.hero .intro{display:contents}.hero .title{order:-2}.hero .sel{order:-1}.term{height:420px}}
+@media(max-width:760px){.hero,.ai,.two{grid-template-columns:minmax(0,1fr)!important}.hero .intro{display:contents}.hero .title{order:-2}.hero .sel{order:-1}}
 @media(max-width:520px){.grid3,.news,.kpis{grid-template-columns:minmax(0,1fr)}.sel{grid-template-columns:minmax(0,1fr)}.ava{max-width:180px}.card{grid-template-columns:minmax(0,1fr)}.body{padding:14px 14px 0}.deck{margin-inline:-14px;padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ch{transition:none}}
 </style>
@@ -141,7 +131,7 @@ footer .logo{margin:0}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#inicio">TECH WAY</a>
-  <div class="links"><a href="#inicio">Presentación</a><a href="#canales">Canales</a><a href="#noticias">Noticias</a><a href="#ia">IA</a><a href="#usuario">Usuario</a><a href="#arcade">Arcade</a></div>
+  <div class="links"><a href="#inicio">Presentación</a><a href="#canales">Canales</a><a href="#noticias">Noticias</a><a href="#usuario">Usuario</a><a href="#arcade">Arcade</a></div>
 </div></nav>
 
 <main>
@@ -154,7 +144,7 @@ footer .logo{margin:0}
   <div class="intro">
     <h1 class="title">TECH WAY</h1>
     <p class="hi" id="hello">Hola, jugador. Bienvenido.</p>
-    <p>Este es mi rincón en internet: aquí junto mis canales, las noticias de tecnología que sigo, mis pruebas con inteligencia artificial y algún que otro juego. Pasa, elige sección y dale a start.</p>
+    <p>Este es mi rincón en internet: aquí junto mis canales, las noticias de tecnología que sigo y algún que otro juego. Pasa, elige sección y dale a start.</p>
     <p>Me apasionan los videojuegos, el hardware y todo lo que hace que la tecnología sea divertida.</p>
     <div class="btns"><a class="btn" href="#canales">Ver canales</a><a class="btn c" href="#arcade">Jugar</a></div>
     <p class="sample">Texto, nivel y estadísticas de ejemplo: cámbialos por los tuyos.</p>
@@ -176,27 +166,13 @@ footer .logo{margin:0}
   <p class="sample">Noticias de ejemplo para mostrar el diseño.</p>
 </div></section>
 
-<section class="band alt-bg" id="ia"><div class="wrap ai">
-  <div>
-    <h2>IA</h2>
-    <p class="lead">Habla con el asistente de Tech Way. Responde Claude, la IA de Anthropic.</p>
-    <div class="chips" id="presets"></div>
-    <p class="sample" id="aiNote">La primera vez te pedirá permiso para usar Claude.</p>
-  </div>
-  <div class="term">
-    <header><span>TECH WAY AI</span><span id="aiState">● LISTO</span></header>
-    <div class="log" id="log" aria-live="polite"><div class="m a">¡Hola! Soy el asistente de Tech Way. Pregúntame sobre tecnología, videojuegos o lo que quieras.</div></div>
-    <form class="ask" id="ask"><input id="q" placeholder="Escribe tu pregunta…" autocomplete="off" aria-label="Pregunta para la IA"><button class="btn" id="send" type="submit">Enviar</button></form>
-  </div>
-</div></section>
-
-<section class="band" id="usuario"><div class="wrap ai two">
+<section class="band alt-bg" id="usuario"><div class="wrap ai two">
   <div>
     <h2>Usuario</h2>
     <p class="lead">Tu ficha de jugador. Se guarda en este navegador.</p>
     <div class="form">
       <label for="nick">Nombre de jugador<input id="nick" maxlength="16" placeholder="Tu nick"></label>
-      <label for="fav">Sección favorita<select id="fav"><option>Canales</option><option>Noticias</option><option>IA</option><option>Arcade</option></select></label>
+      <label for="fav">Sección favorita<select id="fav"><option>Canales</option><option>Noticias</option><option>Arcade</option></select></label>
       <div><b>Color de la ficha</b><div class="sw" id="sw" role="group" aria-label="Color de la ficha"></div></div>
       <p class="saved" id="saved" aria-live="polite"></p>
     </div>
@@ -206,13 +182,12 @@ footer .logo{margin:0}
     <div><h3 id="cname">JUGADOR 1</h3><p class="lv" id="clv">NIVEL 1</p><p style="margin:0;color:var(--dim)" id="cfav">Favorita: Canales</p></div>
     <div class="kpis">
       <div class="kpi"><b id="kBest">0</b><span>récord arcade</span></div>
-      <div class="kpi"><b id="kAi">0</b><span>preguntas a la IA</span></div>
       <div class="kpi"><b id="kVis">1</b><span>visitas</span></div>
     </div>
   </div>
 </div></section>
 
-<section class="band alt-bg" id="arcade"><div class="wrap ai">
+<section class="band" id="arcade"><div class="wrap ai">
   <div>
     <h2>Arcade</h2>
     <p class="lead">Tech Way Runner: salta los bugs, recoge los chips verdes (+100) y bate tu récord.</p>
@@ -287,7 +262,7 @@ renderNews();
 
 /* ficha de usuario */
 const prof=store.get('tw-prof',{nick:'',fav:'Canales',col:'#ffd23f'});
-const stats=store.get('tw-stats',{ai:0,vis:0});stats.vis++;store.set('tw-stats',stats);
+const stats=store.get('tw-stats',{vis:0});stats.vis++;store.set('tw-stats',stats);
 const cols=['#ffd23f','#3be8ff','#ff3b4e','#5cff8a','#9b6bff'];
 let viewerName='';
 const renderCard=()=>{
@@ -297,11 +272,12 @@ const renderCard=()=>{
  $('cname').textContent=name.toUpperCase();
  $('cfav').textContent='Favorita: '+prof.fav;
  const best=store.get('tw-best',0);
- $('kBest').textContent=best.toLocaleString('es-ES');$('kAi').textContent=stats.ai;$('kVis').textContent=stats.vis;
- $('clv').textContent='NIVEL '+Math.min(99,1+Math.floor(best/300)+stats.ai+Math.floor(stats.vis/3));
+ $('kBest').textContent=best.toLocaleString('es-ES');$('kVis').textContent=stats.vis;
+ $('clv').textContent='NIVEL '+Math.min(99,1+Math.floor(best/300)+Math.floor(stats.vis/3));
  $('hello').textContent=`Hola, ${name}. Bienvenido.`;
  $('sw').innerHTML=cols.map(c=>`<button style="--c:${c}" aria-label="Color ${c}" aria-pressed="${c===prof.col}" data-c="${c}"></button>`).join('');
 };
+if(prof.fav==='IA')prof.fav='Canales';
 $('nick').value=prof.nick;$('fav').value=prof.fav;
 const save=()=>{store.set('tw-prof',prof);renderCard();$('saved').textContent='Guardado ✓'};
 $('nick').addEventListener('input',()=>{prof.nick=$('nick').value;save()});
@@ -309,32 +285,6 @@ $('fav').addEventListener('change',()=>{prof.fav=$('fav').value;save()});
 $('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b){prof.col=b.dataset.c;save()}});
 renderCard();
 (async()=>{try{const u=await window.claude?.use?.('user');if(!u)return;const me=await u.me();viewerName=(me&&me.name)||'';renderCard()}catch(e){}})();
-
-/* IA */
-const presets=['Recomiéndame un juego retro','Explícame qué es una GPU','Ideas para mi setup','¿Qué es la IA generativa?'];
-$('presets').innerHTML=presets.map(p=>`<button class="chip" type="button">${p}</button>`).join('');
-const conv=[];let busy=false;
-const addMsg=(cls,t)=>{const d=document.createElement('div');d.className='m '+cls;d.textContent=t;$('log').appendChild(d);$('log').scrollTop=1e6;return d};
-const SYS='Eres el asistente de "Tech Way", una web personal con estética arcade retro sobre tecnología, videojuegos e IA. Responde en español, con tono cercano y algún guiño gamer, en texto plano sin markdown, en menos de 120 palabras.';
-async function ask(q){
- if(busy||!q.trim())return;busy=true;$('send').disabled=true;$('aiState').textContent='● PENSANDO';
- addMsg('u',q);conv.push({role:'user',content:q});
- const out=addMsg('a','…');
- try{
-  const sample=await window.claude?.use?.('sample');
-  if(!sample)throw{code:'na'};
-  const msgs=conv.map((m,i)=>i===0?{role:'user',content:SYS+'\n\nPregunta: '+m.content}:m);
-  const r=await sample(msgs,{cache:false,modelTier:'quick',onText:({text})=>{out.textContent=text;$('log').scrollTop=1e6}});
-  out.textContent=r.text;conv.push({role:'assistant',content:r.text});
-  stats.ai++;store.set('tw-stats',stats);renderCard();
- }catch(e){
-  conv.pop();
-  out.textContent=e&&e.code==='rate_limited'?'Demasiadas preguntas seguidas. Espera un momento y vuelve a intentarlo.':e&&e.code==='na'||e&&e.code==='not_granted'?'La IA solo funciona abriendo esta web en claude.ai y dando permiso.':'Algo falló al contactar con la IA. Inténtalo de nuevo.';
- }
- busy=false;$('send').disabled=false;$('aiState').textContent='● LISTO';
-}
-$('ask').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value;$('q').value='';ask(q)});
-$('presets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)ask(b.textContent)});
 
 /* ===== Tech Way Runner ===== */
 const cv=$('game'),g=cv.getContext('2d'),W=160,H=120,GY=92;
