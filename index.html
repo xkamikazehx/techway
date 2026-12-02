@@ -122,9 +122,10 @@ input,select{font:16px "Chakra Petch",sans-serif;min-height:48px;padding:10px 14
 footer{background:#0b0716;padding:32px max(5vw,16px);color:var(--dim);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
 footer .logo{margin:0}
+#chs{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero,.ai,.two{grid-template-columns:minmax(0,1fr)!important}.hero .intro{display:contents}.hero .title{order:-2}.hero .sel{order:-1}}
-@media(max-width:520px){.grid3,.news,.kpis{grid-template-columns:minmax(0,1fr)}.sel{grid-template-columns:minmax(0,1fr)}.ava{max-width:180px}.card{grid-template-columns:minmax(0,1fr)}.body{padding:14px 14px 0}.deck{margin-inline:-14px;padding-inline:14px}}
+@media(max-width:520px){.grid3,#chs,.news,.kpis{grid-template-columns:minmax(0,1fr)}.sel{grid-template-columns:minmax(0,1fr)}.ava{max-width:180px}.card{grid-template-columns:minmax(0,1fr)}.body{padding:14px 14px 0}.deck{margin-inline:-14px;padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ch{transition:none}}
 </style>
 </head>
@@ -233,10 +234,8 @@ $('bars').innerHTML=[['Gaming',9,'#ff3b4e'],['Hardware',7,'#ffd23f'],['IA',8,'#5
 /* canales */
 const chs=[
  ['YouTube','@techway','Vídeos de gadgets, montajes de PC y gameplays.','#ff3b4e','https://www.youtube.com/',['.rrrrrr.','rrrrrrrr','rrrwrrrr','rrrwwrrr','rrrwwwrr','rrrwwrrr','rrrwrrrr','.rrrrrr.']],
- ['Twitch','techway','Directos de juegos y charlas sobre tecnología.','#9b6bff','https://www.twitch.tv/',['vvvvvvvv','v......v','v.w..w.v','v.w..w.v','v......v','vvvv.vvv','...vv...','...v....']],
  ['TikTok','@techway','Trucos rápidos y novedades en un minuto.','#3be8ff','https://www.tiktok.com/',['....cc..','....ccr.','....c.rr','....c...','.ccc....','c..c....','c..c....','.cc.....']],
  ['Instagram','@techway','Fotos de mi setup y lo que estoy probando.','#ffd23f','https://www.instagram.com/',['.yyyyyy.','y......y','y..yy.yy','y.y..y.y','y.y..y.y','y..yy..y','y......y','.yyyyyy.']],
- ['Discord','Tech Way','La comunidad: partidas, dudas y memes.','#5cff8a','https://discord.com/',['.gggggg.','gggggggg','gg.gg.gg','gg.gg.gg','gggggggg','gg....gg','.g....g.','........']],
  ['GitHub','techway','Mis proyectos y el código de esta web.','#f4f0ff','https://github.com/',['..wwww..','.wwwwww.','ww.ww.ww','wwwwwwww','wwwwwwww','.wwwwww.','..w..w..','.ww..ww.']]
 ];
 $('chs').innerHTML=chs.map(c=>`<a class="ch" style="--c:${c[3]}" href="${c[4]}" target="_blank" rel="noopener">${icon(c[5])}<h3>${c[0]}</h3><small>${c[1]}</small><p>${c[2]}</p></a>`).join('');
