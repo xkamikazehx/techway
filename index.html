@@ -300,6 +300,17 @@ const prof=store.get('tw-prof',{nick:'',fav:'Canales',col:'#ffd23f'});if(typeof 
 const stats=store.get('tw-stats',{vis:0});stats.vis++;store.set('tw-stats',stats);
 const cols=['#ffd23f','#3be8ff','#ff3b4e','#5cff8a','#9b6bff'];
 let viewerName='';
+let user=null,cloud=null,mode='in',tmr;
+const renderHello=()=>{
+ const h=$('hello');h.textContent='';
+ if(user){
+  const n=String(cloud?.nick||prof.nick||user.user_metadata?.nick||user.email.split('@')[0]).trim();
+  h.textContent=`Hola, ${n}. Bienvenido.`;
+ }else{
+  const a=document.createElement('a');a.href='#usuario';a.textContent='Iniciar sesión';a.style.color='inherit';
+  h.append(a);
+ }
+};
 const renderCard=()=>{
  const name=(prof.nick||viewerName||'Jugador 1').trim();
  document.documentElement.style.setProperty('--acc',prof.col);
@@ -310,7 +321,7 @@ const renderCard=()=>{
  const best=store.get('tw-best',0);
  $('kBest').textContent=best.toLocaleString('es-ES');$('kVis').textContent=stats.vis;
  $('clv').textContent='NIVEL '+Math.min(99,1+Math.floor(best/300)+Math.floor(stats.vis/3));
- $('hello').textContent=`Hola, ${name}. Bienvenido.`;
+ renderHello();
  $('sw').innerHTML=cols.map(c=>`<button style="--c:${c}" aria-label="Color ${c}" aria-pressed="${c===prof.col}" data-c="${c}"></button>`).join('');
 };
 if(!['Canales','Arcade','Ranking'].includes(prof.fav))prof.fav='Canales';
@@ -327,7 +338,6 @@ renderCard();
 const SB_URL='https://chsxsihrewjasgchyfti.supabase.co';
 const SB_KEY='sb_publishable_uWV99xhJysuuMDJl84GQBA_dpSdd4I6';
 const sb=SB_URL&&window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
-let user=null,cloud=null,mode='in',tmr;
 const renderAuth=()=>{
  $('out').hidden=!!user;$('in').hidden=!user;
  if(user)$('meEmail').textContent=user.email;
@@ -402,6 +412,8 @@ else{
  sb.auth.onAuthStateChange((ev,session)=>{
   const u=session?.user||null;if((u&&u.id)===(user&&user.id))return;
   user=u;cloud=null;renderAuth();
+  if(ev==='SIGNED_OUT'){Object.assign(prof,{nick:'',bio:''});store.set('tw-prof',prof);$('nick').value='';$('bio').value=''}
+  renderCard();
   if(user){$('pass').value='';say('authMsg','¡Hola! Tu ficha se guarda en tu cuenta.','ok');setTimeout(loadProfile,0)}
   loadRank();
  });
