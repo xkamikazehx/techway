@@ -138,6 +138,13 @@ footer{background:#0b0716;padding:32px max(5vw,16px);color:var(--dim);font-size:
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
 footer .logo{margin:0}
 #chs{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* links */
+.lk{display:grid;gap:18px;max-width:760px}
+.lkc{background:var(--bg);border:4px solid var(--panel);border-left:8px solid var(--cyan);padding:22px}
+.lkc h3{color:var(--cyan);font-size:16px;margin-bottom:12px}
+.lkc>p{color:var(--dim)}
+.lkc .lic{margin:20px 0 0;padding-top:14px;border-top:2px dashed #4b3a95;font-size:14px;line-height:1.8;color:var(--dim);overflow-wrap:anywhere}
+.lkc .lic b{color:var(--ink)}
 @media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero,.ai,.two{grid-template-columns:minmax(0,1fr)!important}.hero .intro{display:contents}.hero .title{order:-2}.hero .sel{order:-1;max-width:360px}}
 @media(max-width:520px){.grid3,#chs,.kpis{grid-template-columns:minmax(0,1fr)}.sel{max-width:270px;padding:10px}.ava{max-width:84px}.card{grid-template-columns:minmax(0,1fr)}.rank li{grid-template-columns:2.6em 20px minmax(0,1fr) auto;gap:10px;padding:10px 12px}.rank .dot{width:20px;height:20px}.body{padding:14px 14px 0}.deck{margin-inline:-14px;padding-inline:14px}}
@@ -147,7 +154,7 @@ footer .logo{margin:0}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#inicio">TECH WAY</a>
-  <div class="links"><a href="#inicio">Presentación</a><a href="#canales">Canales</a><a href="#usuario">Usuario</a><a href="#arcade">Arcade</a><a href="#ranking">Ranking</a></div>
+  <div class="links"><a href="#inicio">Presentación</a><a href="#canales">Canales</a><a href="#usuario">Usuario</a><a href="#arcade">Arcade</a><a href="#ranking">Ranking</a><a href="#links">Links</a></div>
 </div></nav>
 
 <main>
@@ -238,6 +245,24 @@ footer .logo{margin:0}
   <p class="lead">Los 10 mejores récords de Tech Way Runner. Crea tu cuenta en Usuario y juega para aparecer.</p>
   <ol class="rank" id="rank"></ol>
   <p class="empty" id="rankMsg">Cargando ranking…</p>
+</div></section>
+
+<section class="band alt-bg" id="links"><div class="wrap">
+  <h2>Links</h2>
+  <p class="lead">Proyectos y herramientas que me molan.</p>
+  <div class="lk">
+    <article class="lkc">
+      <h3>ANATOMY</h3>
+      <p>Skill de código abierto para agentes de IA que crea ilustraciones isométricas interactivas de máquinas y sistemas complejos, en SVG con efectos WebGL y 3D opcionales.</p>
+      <div class="btns">
+        <a class="btn" href="https://skills.wheresryan.sh/anatomy" target="_blank" rel="noopener">Ver web</a>
+        <a class="btn c" href="https://github.com/wheresryan22/anatomy" target="_blank" rel="noopener">Repositorio</a>
+      </div>
+      <p class="lic"><b>Créditos:</b> creado por <a href="https://github.com/wheresryan22" target="_blank" rel="noopener">Ryan (@wheresryan22)</a>.<br>
+      <b>Licencia:</b> <a href="https://github.com/wheresryan22/anatomy/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · Copyright (c) 2026 Ryan.<br>
+      <b>Repositorio:</b> <a href="https://github.com/wheresryan22/anatomy" target="_blank" rel="noopener">github.com/wheresryan22/anatomy</a></p>
+    </article>
+  </div>
 </div></section>
 </main>
 
