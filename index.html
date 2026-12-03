@@ -16,6 +16,7 @@
    LAYOUT laptop: avatar panel left, presentation right; phone: title, avatar, buttons */
 :root{color-scheme:dark;--bg:#160f2e;--bg2:#21174a;--panel:#2b1f5c;--ink:#f4f0ff;--dim:#b9b0dd;--yel:#ffd23f;--red:#ff3b4e;--cyan:#3be8ff;--grn:#5cff8a;--acc:var(--yel);--px:"Press Start 2P",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:90px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Chakra Petch",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--cyan)}
@@ -67,18 +68,27 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:10
 .ch h3{color:var(--c)}
 .ch small{color:var(--dim);font-size:14px}
 .ch p{grid-column:1/-1;margin:10px 0 0;font-size:15px;color:var(--dim)}
-/* news */
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.chip{font:600 15px "Chakra Petch",sans-serif;min-height:44px;padding:8px 16px;background:var(--bg2);color:var(--ink);border:3px solid var(--panel);cursor:pointer}
+/* chips / auth */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:600 15px "Chakra Petch",sans-serif;min-height:44px;padding:8px 16px;background:var(--bg);color:var(--ink);border:3px solid var(--panel);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--acc);color:#1a1033;border-color:var(--acc)}
-.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.nw{background:var(--bg2);padding:20px;border-left:6px solid var(--c);display:flex;flex-direction:column;gap:8px}
-.nw:first-child{grid-column:1/-1}
-.nw:first-child h3{font-size:clamp(14px,1.8vw,18px)}
-.meta{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--dim)}
-.meta b{color:var(--c);font-weight:700}
-.nw p{margin:0;font-size:15px;color:var(--dim)}
 .empty{color:var(--dim)}
+.auth{background:var(--bg);border:4px solid var(--panel);padding:18px;display:grid;gap:14px;margin-bottom:24px}
+.auth form{display:grid;gap:14px}
+.auth label{display:grid;gap:6px;font-weight:700}
+.who{margin:0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.who b{color:var(--acc);word-break:break-all}
+.msg{font-size:14px;color:var(--dim);margin:0;min-height:1.6em}
+.msg.err,.saved.err{color:var(--red)}.msg.ok{color:var(--grn)}
+/* ranking */
+.rank{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:760px}
+.rank li{display:grid;grid-template-columns:3.4em 28px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--bg2);padding:12px 16px;border-left:6px solid var(--c)}
+.rank li.mine{outline:3px solid var(--ink);outline-offset:-3px}
+.rank .pos{font-family:var(--px);font-size:12px;color:var(--yel)}
+.rank .dot{width:28px;height:28px;background:var(--c);box-shadow:inset -4px -4px 0 #0004}
+.rank .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .pts{font-family:var(--px);font-size:12px}
+.rank li:nth-child(1) .pos{font-size:15px}
 /* layout */
 .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
 input,select{font:16px "Chakra Petch",sans-serif;min-height:48px;padding:10px 14px;border:3px solid #4b3a95;background:#0b0716;color:var(--ink);width:100%}
@@ -125,14 +135,14 @@ footer .logo{margin:0}
 #chs{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero,.ai,.two{grid-template-columns:minmax(0,1fr)!important}.hero .intro{display:contents}.hero .title{order:-2}.hero .sel{order:-1}}
-@media(max-width:520px){.grid3,#chs,.news,.kpis{grid-template-columns:minmax(0,1fr)}.sel{grid-template-columns:minmax(0,1fr)}.ava{max-width:180px}.card{grid-template-columns:minmax(0,1fr)}.body{padding:14px 14px 0}.deck{margin-inline:-14px;padding-inline:14px}}
+@media(max-width:520px){.grid3,#chs,.kpis{grid-template-columns:minmax(0,1fr)}.sel{grid-template-columns:minmax(0,1fr)}.ava{max-width:180px}.card{grid-template-columns:minmax(0,1fr)}.rank li{grid-template-columns:2.6em 20px minmax(0,1fr) auto;gap:10px;padding:10px 12px}.rank .dot{width:20px;height:20px}.body{padding:14px 14px 0}.deck{margin-inline:-14px;padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ch{transition:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#inicio">TECH WAY</a>
-  <div class="links"><a href="#inicio">Presentación</a><a href="#canales">Canales</a><a href="#noticias">Noticias</a><a href="#usuario">Usuario</a><a href="#arcade">Arcade</a></div>
+  <div class="links"><a href="#inicio">Presentación</a><a href="#canales">Canales</a><a href="#usuario">Usuario</a><a href="#arcade">Arcade</a><a href="#ranking">Ranking</a></div>
 </div></nav>
 
 <main>
@@ -145,7 +155,7 @@ footer .logo{margin:0}
   <div class="intro">
     <h1 class="title">TECH WAY</h1>
     <p class="hi" id="hello">Hola, jugador. Bienvenido.</p>
-    <p>Este es mi rincón en internet: aquí junto mis canales, las noticias de tecnología que sigo y algún que otro juego. Pasa, elige sección y dale a start.</p>
+    <p>Este es mi rincón en internet: aquí junto mis canales, tu ficha de jugador y un arcade con ranking. Pasa, elige sección y dale a start.</p>
     <p>Me apasionan los videojuegos, el hardware y todo lo que hace que la tecnología sea divertida.</p>
     <div class="btns"><a class="btn" href="#canales">Ver canales</a><a class="btn c" href="#arcade">Jugar</a></div>
     <p class="sample">Texto, nivel y estadísticas de ejemplo: cámbialos por los tuyos.</p>
@@ -158,21 +168,26 @@ footer .logo{margin:0}
   <div class="grid3" id="chs"></div>
   </div></section>
 
-<section class="band" id="noticias"><div class="wrap">
-  <h2>Noticias</h2>
-  <p class="lead">Lo último que he leído y comentado.</p>
-  <div class="chips" id="cats" role="group" aria-label="Filtrar noticias"></div>
-  <div class="news" id="news"></div>
-  <p class="sample">Noticias de ejemplo para mostrar el diseño.</p>
-</div></section>
-
-<section class="band alt-bg" id="usuario"><div class="wrap ai two">
+<section class="band" id="usuario"><div class="wrap ai two">
   <div>
     <h2>Usuario</h2>
-    <p class="lead">Tu ficha de jugador. Se guarda en este navegador.</p>
+    <p class="lead">Crea tu cuenta para guardar tu ficha en cualquier dispositivo y entrar en el ranking del Arcade.</p>
+    <div class="auth" id="auth">
+      <div id="out" hidden>
+        <div class="chips" role="group" aria-label="Elegir acción"><button class="chip" type="button" aria-pressed="true" data-m="in">Entrar</button><button class="chip" type="button" aria-pressed="false" data-m="up">Crear cuenta</button></div>
+        <form id="authForm" style="margin-top:14px">
+          <label for="upNick" id="upNickL" hidden>Nombre de jugador<input id="upNick" maxlength="16" autocomplete="nickname" placeholder="Tu nick (2-16 letras)"></label>
+          <label for="email">Email<input id="email" type="email" required autocomplete="email"></label>
+          <label for="pass">Contraseña<input id="pass" type="password" minlength="6" required autocomplete="current-password" placeholder="Mínimo 6 caracteres"></label>
+          <button class="btn" id="authBtn" type="submit">ENTRAR</button>
+        </form>
+      </div>
+      <p class="who" id="in" hidden><span>Conectado como <b id="meEmail"></b></span><button class="btn c" id="bOut" type="button">SALIR</button></p>
+      <p class="msg" id="authMsg" aria-live="polite"></p>
+    </div>
     <div class="form">
       <label for="nick">Nombre de jugador<input id="nick" maxlength="16" placeholder="Tu nick"></label>
-      <label for="fav">Sección favorita<select id="fav"><option>Canales</option><option>Noticias</option><option>Arcade</option></select></label>
+      <label for="fav">Sección favorita<select id="fav"><option>Canales</option><option>Arcade</option><option>Ranking</option></select></label>
       <div><b>Color de la ficha</b><div class="sw" id="sw" role="group" aria-label="Color de la ficha"></div></div>
       <p class="saved" id="saved" aria-live="polite"></p>
     </div>
@@ -187,7 +202,7 @@ footer .logo{margin:0}
   </div>
 </div></section>
 
-<section class="band" id="arcade"><div class="wrap ai">
+<section class="band alt-bg" id="arcade"><div class="wrap ai">
   <div>
     <h2>Arcade</h2>
     <p class="lead">Tech Way Runner: salta los bugs, recoge los chips verdes (+100) y bate tu récord.</p>
@@ -209,6 +224,13 @@ footer .logo{margin:0}
     <div class="base" aria-hidden="true"><div class="coin"></div><div class="coin"></div></div>
   </div>
 </div></section>
+
+<section class="band" id="ranking"><div class="wrap">
+  <h2>Ranking</h2>
+  <p class="lead">Los 10 mejores récords de Tech Way Runner. Crea tu cuenta en Usuario y juega para aparecer.</p>
+  <ol class="rank" id="rank"></ol>
+  <p class="empty" id="rankMsg">Cargando ranking…</p>
+</div></section>
 </main>
 
 <footer><div class="wrap">
@@ -217,6 +239,7 @@ footer .logo{margin:0}
   <span>© 2026 Tech Way</span>
 </div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -239,25 +262,6 @@ const chs=[
 ];
 $('chs').innerHTML=chs.map(c=>`<a class="ch" style="--c:${c[3]}" href="${c[4]}" target="_blank" rel="noopener">${icon(c[5])}<h3>${c[0]}</h3><small>${c[1]}</small><p>${c[2]}</p></a>`).join('');
 
-/* noticias */
-const catCol={Gaming:'#ff3b4e',Hardware:'#ffd23f',IA:'#5cff8a',Software:'#3be8ff'};
-const news=[
- ['IA','28 nov','Los asistentes de IA ya escriben, programan y ven imágenes: así los uso yo','Repaso las herramientas que más uso cada semana y para qué sirve cada una.'],
- ['Gaming','25 nov','Lo que más espero del próximo año en videojuegos','Mi lista de lanzamientos y por qué cada uno me tiene enganchado.'],
- ['Hardware','21 nov','¿Merece la pena actualizar la gráfica este año?','Comparo rendimiento y precio con lo que ya tengo en mi PC.'],
- ['Software','17 nov','Cinco apps gratis que tengo siempre instaladas','Pequeñas herramientas que me ahorran tiempo todos los días.'],
- ['Gaming','12 nov','El regreso de los arcades: por qué lo retro sigue de moda','Salones recreativos, pixel art y mandos de palanca vuelven a estar por todas partes.']
-];
-let cat='Todo';
-const cats=['Todo',...Object.keys(catCol)];
-const renderNews=()=>{
- $('cats').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
- const list=news.filter(n=>cat==='Todo'||n[0]===cat);
- $('news').innerHTML=list.length?list.map(n=>`<article class="nw" style="--c:${catCol[n[0]]}"><div class="meta"><b>${n[0]}</b><span>${n[1]}</span></div><h3>${n[2]}</h3><p>${n[3]}</p></article>`).join(''):'<p class="empty">No hay noticias en esta categoría.</p>';
-};
-$('cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){cat=b.dataset.c;renderNews()}});
-renderNews();
-
 /* ficha de usuario */
 const prof=store.get('tw-prof',{nick:'',fav:'Canales',col:'#ffd23f'});
 const stats=store.get('tw-stats',{vis:0});stats.vis++;store.set('tw-stats',stats);
@@ -275,14 +279,95 @@ const renderCard=()=>{
  $('hello').textContent=`Hola, ${name}. Bienvenido.`;
  $('sw').innerHTML=cols.map(c=>`<button style="--c:${c}" aria-label="Color ${c}" aria-pressed="${c===prof.col}" data-c="${c}"></button>`).join('');
 };
-if(prof.fav==='IA')prof.fav='Canales';
+if(!['Canales','Arcade','Ranking'].includes(prof.fav))prof.fav='Canales';
 $('nick').value=prof.nick;$('fav').value=prof.fav;
-const save=()=>{store.set('tw-prof',prof);renderCard();$('saved').textContent='Guardado ✓'};
+const say=(el,t,k)=>{$(el).textContent=t;$(el).className=(el==='saved'?'saved':'msg')+(k?' '+k:'')};
+const save=()=>{store.set('tw-prof',prof);renderCard();if(user)pushProfile();else say('saved','Guardado en este navegador ✓')};
 $('nick').addEventListener('input',()=>{prof.nick=$('nick').value;save()});
 $('fav').addEventListener('change',()=>{prof.fav=$('fav').value;save()});
 $('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b){prof.col=b.dataset.c;save()}});
 renderCard();
-(async()=>{try{const u=await window.claude?.use?.('user');if(!u)return;const me=await u.me();viewerName=(me&&me.name)||'';renderCard()}catch(e){}})();
+
+/* ===== Cuentas y ranking (Supabase) ===== */
+const SB_URL='https://chsxsihrewjasgchyfti.supabase.co';
+const SB_KEY='sb_publishable_uWV99xhJysuuMDJl84GQBA_dpSdd4I6';
+const sb=SB_URL&&window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+let user=null,cloud=null,mode='in',tmr;
+const renderAuth=()=>{
+ $('out').hidden=!!user;$('in').hidden=!user;
+ if(user)$('meEmail').textContent=user.email;
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+ $('upNickL').hidden=mode!=='up';$('upNick').required=mode==='up';
+ $('authBtn').textContent=mode==='up'?'CREAR CUENTA':'ENTRAR';
+ $('pass').autocomplete=mode==='up'?'new-password':'current-password';
+};
+const pushProfile=()=>{clearTimeout(tmr);tmr=setTimeout(async()=>{
+ const nick=prof.nick.trim();
+ if(nick.length<2)return say('saved','El nick necesita al menos 2 letras','err');
+ const {error}=await sb.from('perfiles').update({nick,color:prof.col,favorita:prof.fav,actualizado:new Date().toISOString()}).eq('id',user.id);
+ if(error)return say('saved',error.code==='23505'?'Ese nick ya lo usa otro jugador':'No se pudo guardar en tu cuenta','err');
+ say('saved','Guardado en tu cuenta ✓');loadRank();
+},700)};
+const pushRecord=async best=>{if(!user)return;const {error}=await sb.from('perfiles').update({record:best,actualizado:new Date().toISOString()}).eq('id',user.id);if(!error){if(cloud)cloud.record=best;loadRank()}};
+const loadProfile=async()=>{
+ let {data,error}=await sb.from('perfiles').select('*').eq('id',user.id).maybeSingle();
+ if(error)return say('authMsg','No se pudo cargar tu ficha. Recarga la página.','err');
+ const local=store.get('tw-best',0);
+ if(!data){
+  let nick=String(user.user_metadata?.nick||prof.nick||user.email.split('@')[0]).trim().slice(0,16);
+  if(nick.length<2)nick='Jugador';
+  const row={id:user.id,nick,color:prof.col,favorita:prof.fav,record:local};
+  let r=await sb.from('perfiles').insert(row).select().single();
+  if(r.error&&r.error.code==='23505'){row.nick=nick.slice(0,12)+Math.floor(1000+Math.random()*9000);r=await sb.from('perfiles').insert(row).select().single()}
+  if(r.error)return say('authMsg','No se pudo crear tu ficha. Recarga la página.','err');
+  data=r.data;
+ }
+ cloud=data;
+ Object.assign(prof,{nick:data.nick,col:data.color,fav:['Canales','Arcade','Ranking'].includes(data.favorita)?data.favorita:'Canales'});
+ store.set('tw-prof',prof);$('nick').value=prof.nick;$('fav').value=prof.fav;
+ const best=Math.max(local,data.record);st.best=best;store.set('tw-best',best);
+ if(best>data.record)pushRecord(best);
+ renderCard();loadRank();
+};
+const loadRank=async()=>{
+ if(!sb){$('rank').innerHTML='';$('rankMsg').hidden=false;$('rankMsg').textContent='El ranking estará disponible muy pronto.';return}
+ const {data,error}=await sb.from('perfiles').select('id,nick,color,record').gt('record',0).order('record',{ascending:false}).limit(10);
+ if(error){$('rankMsg').hidden=false;$('rankMsg').textContent='No se pudo cargar el ranking.';return}
+ $('rank').innerHTML=data.map((r,i)=>`<li style="--c:${esc(r.color)}"${user&&r.id===user.id?' class="mine"':''}><span class="pos">${i+1}º</span><span class="dot" aria-hidden="true"></span><span class="n">${esc(r.nick)}</span><span class="pts">${r.record.toLocaleString('es-ES')}</span></li>`).join('');
+ $('rankMsg').hidden=data.length>0;$('rankMsg').textContent='Aún no hay récords. ¡Sé el primero!';
+};
+if(!sb){$('out').hidden=true;say('authMsg','El registro estará disponible muy pronto.');loadRank()}
+else{
+ renderAuth();
+ document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;say('authMsg','');renderAuth()}));
+ $('authForm').addEventListener('submit',async e=>{
+  e.preventDefault();const email=$('email').value.trim(),password=$('pass').value;
+  $('authBtn').disabled=true;say('authMsg','Un momento…');
+  try{
+   if(mode==='up'){
+    const nick=$('upNick').value.trim();
+    if(nick.length<2)return say('authMsg','El nick necesita al menos 2 letras.','err');
+    const {count}=await sb.from('perfiles').select('id',{count:'exact',head:true}).eq('nick',nick);
+    if(count)return say('authMsg','Ese nick ya lo usa otro jugador. Prueba con otro.','err');
+    const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{nick}}});
+    if(error)return say('authMsg',/password/i.test(error.message)?'La contraseña es demasiado débil (mínimo 6 caracteres).':'No se pudo crear la cuenta: '+error.message,'err');
+    if(data.user&&data.user.identities&&!data.user.identities.length)return say('authMsg','Ese email ya tiene cuenta. Pulsa «Entrar».','err');
+    if(!data.session){prof.nick=nick;store.set('tw-prof',prof);say('authMsg','¡Cuenta creada! Te hemos enviado un email: ábrelo para confirmarla (mira también en spam).','ok')}
+   }else{
+    const {error}=await sb.auth.signInWithPassword({email,password});
+    if(error)return say('authMsg',/confirm/i.test(error.message)?'Primero confirma tu email (revisa la bandeja y el spam).':'Email o contraseña incorrectos.','err');
+   }
+  }finally{$('authBtn').disabled=false}
+ });
+ $('bOut').addEventListener('click',async()=>{await sb.auth.signOut();say('authMsg','Has salido de tu cuenta.')});
+ loadRank();
+ sb.auth.onAuthStateChange((ev,session)=>{
+  const u=session?.user||null;if((u&&u.id)===(user&&user.id))return;
+  user=u;cloud=null;renderAuth();
+  if(user){$('pass').value='';say('authMsg','¡Hola! Tu ficha se guarda en tu cuenta.','ok');setTimeout(loadProfile,0)}
+  loadRank();
+ });
+}
 
 /* ===== Tech Way Runner ===== */
 const cv=$('game'),g=cv.getContext('2d'),W=160,H=120,GY=92;
@@ -293,7 +378,7 @@ const sprite=(m,x,y)=>m.forEach((row,j)=>[...row].forEach((ch,i)=>{if(pal[ch]){g
 const txt=(s,x,y,c,sz)=>{g.font=`${sz||8}px "Press Start 2P",monospace`;g.fillStyle=c;g.textAlign='center';g.fillText(s,x,y)};
 const jump=()=>{if(st.p.y>=GY)st.p.vy=-4.2};
 const start=()=>{Object.assign(st,{mode:'play',score:0,speed:1.4,obs:[],chips:[],spawn:60,p:{y:GY,vy:0}})};
-const over=()=>{st.mode='over';st.flash=90;if(st.score>st.best){st.best=st.score;store.set('tw-best',st.best);renderCard()}};
+const over=()=>{st.mode='over';st.flash=90;if(st.score>st.best){st.best=st.score;store.set('tw-best',st.best);renderCard();if(user&&(!cloud||st.best>cloud.record))pushRecord(st.best)}};
 function step(){
  st.t++;const p=st.p;p.vy+=.28;p.y=Math.min(GY,p.y+p.vy);if(p.y>=GY)p.vy=0;
  if(st.mode==='over'){if(--st.flash<=0)st.mode='demo';return}
@@ -325,7 +410,7 @@ const run=()=>{if(!running){running=true;loop()}};
 const press=()=>{run();if(st.mode==='play')jump();else start()};
 $('bStart').addEventListener('click',()=>{run();start()});
 $('bJump').addEventListener('click',press);
-$('bReset').addEventListener('click',()=>{st.best=0;store.set('tw-best',0);renderCard();if(!running)draw()});
+$('bReset').addEventListener('click',()=>{st.best=0;store.set('tw-best',0);renderCard();if(user)pushRecord(0);if(!running)draw()});
 cv.addEventListener('pointerdown',press);
 addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='ArrowUp')&&st.mode==='play'&&!/INPUT|BUTTON|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();jump()}});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<90;i++)step();document.fonts.ready.then(draw)}
