@@ -329,6 +329,7 @@ const loadProfile=async()=>{
  if(best>data.record)pushRecord(best);
  renderCard();loadRank();
 };
+addEventListener('focus',()=>{if(user&&cloud){const b=store.get('tw-best',0);if(b>cloud.record)pushRecord(b)}});
 const loadRank=async()=>{
  if(!sb){$('rank').innerHTML='';$('rankMsg').hidden=false;$('rankMsg').textContent='El ranking estará disponible muy pronto.';return}
  const {data,error}=await sb.from('perfiles').select('id,nick,color,record').gt('record',0).order('record',{ascending:false}).limit(10);
@@ -378,7 +379,7 @@ const sprite=(m,x,y)=>m.forEach((row,j)=>[...row].forEach((ch,i)=>{if(pal[ch]){g
 const txt=(s,x,y,c,sz)=>{g.font=`${sz||8}px "Press Start 2P",monospace`;g.fillStyle=c;g.textAlign='center';g.fillText(s,x,y)};
 const jump=()=>{if(st.p.y>=GY)st.p.vy=-4.2};
 const start=()=>{Object.assign(st,{mode:'play',score:0,speed:1.4,obs:[],chips:[],spawn:60,p:{y:GY,vy:0}})};
-const over=()=>{st.mode='over';st.flash=90;if(st.score>st.best){st.best=st.score;store.set('tw-best',st.best);renderCard();if(user&&(!cloud||st.best>cloud.record))pushRecord(st.best)}};
+const over=()=>{st.mode='over';st.flash=90;if(st.score>st.best){st.best=st.score;store.set('tw-best',st.best);renderCard()}if(user&&cloud&&st.best>cloud.record)pushRecord(st.best)};
 function step(){
  st.t++;const p=st.p;p.vy+=.28;p.y=Math.min(GY,p.y+p.vy);if(p.y>=GY)p.vy=0;
  if(st.mode==='over'){if(--st.flash<=0)st.mode='demo';return}
