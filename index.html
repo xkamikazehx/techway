@@ -87,11 +87,12 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:10
 .rank .pos{font-family:var(--px);font-size:12px;color:var(--yel)}
 .rank .dot{width:28px;height:28px;background:var(--c);box-shadow:inset -4px -4px 0 #0004}
 .rank .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .n small{display:block;font-weight:400;font-size:14px;color:var(--dim);white-space:normal;overflow-wrap:anywhere}
 .rank .pts{font-family:var(--px);font-size:12px}
 .rank li:nth-child(1) .pos{font-size:15px}
 /* layout */
 .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
-input,select{font:16px "Chakra Petch",sans-serif;min-height:48px;padding:10px 14px;border:3px solid #4b3a95;background:#0b0716;color:var(--ink);width:100%}
+input,select,textarea{font:16px "Chakra Petch",sans-serif;min-height:48px;padding:10px 14px;border:3px solid #4b3a95;background:#0b0716;color:var(--ink);width:100%}
 /* user */
 .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;background:var(--bg);border:6px solid var(--acc);padding:24px;box-shadow:10px 10px 0 #0007}
 .badge{width:112px;height:112px;display:grid;place-items:center;background:var(--acc);color:#1a1033;font-family:var(--px);font-size:34px;box-shadow:inset -6px -6px 0 #0004}
@@ -103,6 +104,10 @@ input,select{font:16px "Chakra Petch",sans-serif;min-height:48px;padding:10px 14
 .kpi span{font-size:14px;color:var(--dim)}
 .form{display:grid;gap:16px}
 .form label{display:grid;gap:6px;font-weight:700}
+textarea{resize:vertical;min-height:96px;line-height:1.5}
+.cnt{font-weight:400;font-size:13px;color:var(--dim);justify-self:end}
+.bio{grid-column:1/-1;margin:0;color:var(--ink);font-style:italic;overflow-wrap:anywhere}
+.bio.none{color:var(--dim)}
 .sw{display:flex;gap:10px;flex-wrap:wrap}
 .sw button{width:44px;height:44px;border:3px solid #0b0716;cursor:pointer;background:var(--c)}
 .sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
@@ -155,10 +160,11 @@ footer .logo{margin:0}
   <div class="intro">
     <h1 class="title">TECH WAY</h1>
     <p class="hi" id="hello">Hola, jugador. Bienvenido.</p>
-    <p>Este es mi rincón en internet: aquí junto mis canales, tu ficha de jugador y un arcade con ranking. Pasa, elige sección y dale a start.</p>
-    <p>Me apasionan los videojuegos, el hardware y todo lo que hace que la tecnología sea divertida.</p>
+    <p>Tech Way es mi proyecto personal: el sitio donde junto todo lo que hago con la tecnología. Aquí encontrarás mis canales, tu propia ficha de jugador y un arcade con ranking para picarte con el resto de visitantes.</p>
+    <p>Todo lo programo con inteligencia artificial: uso <b>Claude</b> y <b>Claude Code</b> para crear esta web, el minijuego y todo lo que hay detrás de mis canales. Quiero enseñar lo lejos que se puede llegar construyendo con IA.</p>
+    <p>Me apasionan los videojuegos, el hardware y todo lo que hace que la tecnología sea divertida. Pasa, elige sección y dale a start.</p>
     <div class="btns"><a class="btn" href="#canales">Ver canales</a><a class="btn c" href="#arcade">Jugar</a></div>
-    <p class="sample">Texto, nivel y estadísticas de ejemplo: cámbialos por los tuyos.</p>
+    <p class="sample">Nivel y estadísticas del panel: de ejemplo.</p>
   </div>
 </div></section>
 
@@ -187,6 +193,7 @@ footer .logo{margin:0}
     </div>
     <div class="form">
       <label for="nick">Nombre de jugador<input id="nick" maxlength="16" placeholder="Tu nick"></label>
+      <label for="bio">Sobre ti<textarea id="bio" maxlength="160" rows="3" placeholder="Cuéntales algo de ti a los demás jugadores: qué juegas, qué te gusta…"></textarea><span class="cnt" id="bioN">0/160</span></label>
       <label for="fav">Sección favorita<select id="fav"><option>Canales</option><option>Arcade</option><option>Ranking</option></select></label>
       <div><b>Color de la ficha</b><div class="sw" id="sw" role="group" aria-label="Color de la ficha"></div></div>
       <p class="saved" id="saved" aria-live="polite"></p>
@@ -195,6 +202,7 @@ footer .logo{margin:0}
   <div class="card">
     <div class="badge" id="badge">P1</div>
     <div><h3 id="cname">JUGADOR 1</h3><p class="lv" id="clv">NIVEL 1</p><p style="margin:0;color:var(--dim)" id="cfav">Favorita: Canales</p></div>
+    <p class="bio none" id="cbio">Sin biografía todavía.</p>
     <div class="kpis">
       <div class="kpi"><b id="kBest">0</b><span>récord arcade</span></div>
       <div class="kpi"><b id="kVis">1</b><span>visitas</span></div>
@@ -263,7 +271,7 @@ const chs=[
 $('chs').innerHTML=chs.map(c=>`<a class="ch" style="--c:${c[3]}" href="${c[4]}" target="_blank" rel="noopener">${icon(c[5])}<h3>${c[0]}</h3><small>${c[1]}</small><p>${c[2]}</p></a>`).join('');
 
 /* ficha de usuario */
-const prof=store.get('tw-prof',{nick:'',fav:'Canales',col:'#ffd23f'});
+const prof=store.get('tw-prof',{nick:'',fav:'Canales',col:'#ffd23f'});if(typeof prof.bio!=='string')prof.bio='';
 const stats=store.get('tw-stats',{vis:0});stats.vis++;store.set('tw-stats',stats);
 const cols=['#ffd23f','#3be8ff','#ff3b4e','#5cff8a','#9b6bff'];
 let viewerName='';
@@ -273,6 +281,7 @@ const renderCard=()=>{
  $('badge').textContent=name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'P1';
  $('cname').textContent=name.toUpperCase();
  $('cfav').textContent='Favorita: '+prof.fav;
+ const bio=prof.bio.trim();$('cbio').textContent=bio?'«'+bio+'»':'Sin biografía todavía.';$('cbio').className='bio'+(bio?'':' none');$('bioN').textContent=prof.bio.length+'/160';
  const best=store.get('tw-best',0);
  $('kBest').textContent=best.toLocaleString('es-ES');$('kVis').textContent=stats.vis;
  $('clv').textContent='NIVEL '+Math.min(99,1+Math.floor(best/300)+Math.floor(stats.vis/3));
@@ -280,10 +289,11 @@ const renderCard=()=>{
  $('sw').innerHTML=cols.map(c=>`<button style="--c:${c}" aria-label="Color ${c}" aria-pressed="${c===prof.col}" data-c="${c}"></button>`).join('');
 };
 if(!['Canales','Arcade','Ranking'].includes(prof.fav))prof.fav='Canales';
-$('nick').value=prof.nick;$('fav').value=prof.fav;
+$('nick').value=prof.nick;$('fav').value=prof.fav;$('bio').value=prof.bio;
 const say=(el,t,k)=>{$(el).textContent=t;$(el).className=(el==='saved'?'saved':'msg')+(k?' '+k:'')};
 const save=()=>{store.set('tw-prof',prof);renderCard();if(user)pushProfile();else say('saved','Guardado en este navegador ✓')};
 $('nick').addEventListener('input',()=>{prof.nick=$('nick').value;save()});
+$('bio').addEventListener('input',()=>{prof.bio=$('bio').value.slice(0,160);save()});
 $('fav').addEventListener('change',()=>{prof.fav=$('fav').value;save()});
 $('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b){prof.col=b.dataset.c;save()}});
 renderCard();
@@ -304,8 +314,8 @@ const renderAuth=()=>{
 const pushProfile=()=>{clearTimeout(tmr);tmr=setTimeout(async()=>{
  const nick=prof.nick.trim();
  if(nick.length<2)return say('saved','El nick necesita al menos 2 letras','err');
- const {error}=await sb.from('perfiles').update({nick,color:prof.col,favorita:prof.fav,actualizado:new Date().toISOString()}).eq('id',user.id);
- if(error)return say('saved',error.code==='23505'?'Ese nick ya lo usa otro jugador':'No se pudo guardar en tu cuenta','err');
+ const {error}=await sb.from('perfiles').update({nick,bio:prof.bio.trim(),color:prof.col,favorita:prof.fav,actualizado:new Date().toISOString()}).eq('id',user.id);
+ if(error)return say('saved',error.code==='23505'?'Ese nick ya lo usa otro jugador':/bio/.test(error.message)?'La biografía aún no está activada en la base de datos':'No se pudo guardar en tu cuenta','err');
  say('saved','Guardado en tu cuenta ✓');loadRank();
 },700)};
 const pushRecord=async best=>{if(!user)return;const {error}=await sb.from('perfiles').update({record:best,actualizado:new Date().toISOString()}).eq('id',user.id);if(!error){if(cloud)cloud.record=best;loadRank()}};
@@ -323,8 +333,8 @@ const loadProfile=async()=>{
   data=r.data;
  }
  cloud=data;
- Object.assign(prof,{nick:data.nick,col:data.color,fav:['Canales','Arcade','Ranking'].includes(data.favorita)?data.favorita:'Canales'});
- store.set('tw-prof',prof);$('nick').value=prof.nick;$('fav').value=prof.fav;
+ Object.assign(prof,{bio:data.bio??prof.bio,nick:data.nick,col:data.color,fav:['Canales','Arcade','Ranking'].includes(data.favorita)?data.favorita:'Canales'});
+ store.set('tw-prof',prof);$('nick').value=prof.nick;$('fav').value=prof.fav;$('bio').value=prof.bio;
  const best=Math.max(local,data.record);st.best=best;store.set('tw-best',best);
  if(best>data.record)pushRecord(best);
  renderCard();loadRank();
@@ -332,9 +342,11 @@ const loadProfile=async()=>{
 addEventListener('focus',()=>{if(user&&cloud){const b=store.get('tw-best',0);if(b>cloud.record)pushRecord(b)}});
 const loadRank=async()=>{
  if(!sb){$('rank').innerHTML='';$('rankMsg').hidden=false;$('rankMsg').textContent='El ranking estará disponible muy pronto.';return}
- const {data,error}=await sb.from('perfiles').select('id,nick,color,record').gt('record',0).order('record',{ascending:false}).limit(10);
+ const q=f=>sb.from('perfiles').select(f).gt('record',0).order('record',{ascending:false}).limit(10);
+ let {data,error}=await q('id,nick,color,record,bio');
+ if(error)({data,error}=await q('id,nick,color,record'));
  if(error){$('rankMsg').hidden=false;$('rankMsg').textContent='No se pudo cargar el ranking.';return}
- $('rank').innerHTML=data.map((r,i)=>`<li style="--c:${esc(r.color)}"${user&&r.id===user.id?' class="mine"':''}><span class="pos">${i+1}º</span><span class="dot" aria-hidden="true"></span><span class="n">${esc(r.nick)}</span><span class="pts">${r.record.toLocaleString('es-ES')}</span></li>`).join('');
+ $('rank').innerHTML=data.map((r,i)=>`<li style="--c:${esc(r.color)}"${user&&r.id===user.id?' class="mine"':''}><span class="pos">${i+1}º</span><span class="dot" aria-hidden="true"></span><span class="n">${esc(r.nick)}${r.bio?`<small>${esc(r.bio)}</small>`:''}</span><span class="pts">${r.record.toLocaleString('es-ES')}</span></li>`).join('');
  $('rankMsg').hidden=data.length>0;$('rankMsg').textContent='Aún no hay récords. ¡Sé el primero!';
 };
 if(!sb){$('out').hidden=true;say('authMsg','El registro estará disponible muy pronto.');loadRank()}
